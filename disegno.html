@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GarticPhone madness</title>
+    <link rel="stylesheet" href="./style.css" type="text/css" media="all">
+  </head>
+  <body>
+    <nav id="menu">
+      <a href="index.html">home</a>
+      <button id="btn-random" type="button">disegno a caso</button>
+      <button id="btn-condividi" type="button">condividi</button>
+      <span id="avviso" hidden></span>
+    </nav>
+
+    <main id="visore">
+      <h1 id="titolo"></h1>
+      <img id="immagine" alt="">
+      <div id="controlli">
+        <a id="prec" href="#">← precedente</a>
+        <button id="btn-suono" type="button">▶ suono</button>
+        <a id="succ" href="#">successivo →</a>
+      </div>
+      <p id="contatore"></p>
+    </main>
+
+    <script src="disegni.js"></script>
+    <script src="disegno.js"></script>
+  </body>
+</html>
