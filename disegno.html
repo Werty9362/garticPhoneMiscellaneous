@@ -6,25 +6,38 @@
     <title>GarticPhone madness</title>
     <link rel="stylesheet" href="./style.css" type="text/css" media="all">
   </head>
-  <body>
-    <nav id="menu">
-      <a href="index.html">home</a>
-      <button id="btn-random" type="button">disegno a caso</button>
-      <button id="btn-condividi" type="button">condividi</button>
-      <span id="avviso" hidden></span>
-    </nav>
+  <body class="pagina-disegno">
+    <header id="testata">
+      <a class="container cubo-piccolo" href="disegno.html#random" title="disegno a caso" aria-label="vai a un disegno a caso">
+        <div class="cube">
+          <div class="face front">1</div>
+          <div class="face back">2</div>
+          <div class="face right">3</div>
+          <div class="face left">4</div>
+          <div class="face top">5</div>
+          <div class="face bottom">6</div>
+        </div>
+      </a>
+
+      <nav id="menu">
+        <!-- <a href="disegno.html#primo">primo disegno</a> -->
+        <button id="btn-condividi" type="button">condividi</button>
+        <span id="avviso" hidden></span>
+      </nav>
+    </header>
 
     <main id="visore">
       <h1 id="titolo"></h1>
       <img id="immagine" alt="">
       <div id="controlli">
-        <a id="prec" href="#">← precedente</a>
-        <button id="btn-suono" type="button">▶ suono</button>
-        <a id="succ" href="#">successivo →</a>
+        <a id="prec" href="#"><- quello prima</a>
+        <button id="btn-suono" type="button" title="ascolta" aria-label="ascolta il suono">♫</button>
+        <a id="succ" href="#">quello dopo -></a>
       </div>
       <p id="contatore"></p>
     </main>
 
+    <script src="menu.js"></script>
     <script src="disegni.js"></script>
     <script src="disegno.js"></script>
   </body>

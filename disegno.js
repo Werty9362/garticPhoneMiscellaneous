@@ -2,6 +2,7 @@ const el = (id) => document.getElementById(id);
 
 let indice = 0;
 let audio = null;
+let caricato = false;
 
 function indiceCasuale(escludi) {
   if (DISEGNI.length < 2) return 0;
@@ -26,10 +27,11 @@ function fermaSuono() {
 function mostra() {
   const id = decodeURIComponent(location.hash.slice(1));
 
-  if (id === "random") {
-    // Link condiviso: sceglie un disegno a caso e mette il suo id nell'indirizzo,
-    // così il tasto "indietro" non riporta a #random.
-    indice = indiceCasuale(-1);
+  if (id === "random" || id === "primo") {
+    // Sceglie il disegno e mette il suo id nell'indirizzo,
+    // così il tasto "indietro" non riporta a #random o #primo.
+    // Se arriva dal pulsante (pagina già aperta) evita il disegno attuale.
+    indice = id === "primo" ? 0 : indiceCasuale(caricato ? indice : -1);
     history.replaceState(null, "", "#" + DISEGNI[indice].id);
   } else {
     const trovato = DISEGNI.findIndex((d) => d.id === id);
@@ -49,6 +51,7 @@ function mostra() {
   el("succ").href = "#" + DISEGNI[(indice + 1) % n].id;
   el("contatore").textContent = (indice + 1) + " / " + n;
   document.title = d.titolo + " – GarticPhone madness";
+  caricato = true;
 }
 
 function suona() {
@@ -59,38 +62,7 @@ function suona() {
   audio.play().catch(() => {});
 }
 
-function mostraAvviso(testo) {
-  const a = el("avviso");
-  a.textContent = testo;
-  a.hidden = false;
-  clearTimeout(mostraAvviso.timer);
-  mostraAvviso.timer = setTimeout(() => (a.hidden = true), 2000);
-}
-
-async function condividi() {
-  // Link a questa pagina con #random: chi lo apre vede un disegno a caso.
-  const url = new URL("#random", location.href).href;
-
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: "GarticPhone madness", url });
-    } catch (e) {
-      // l'utente ha chiuso il pannello di condivisione: niente da fare
-    }
-    return;
-  }
-
-  try {
-    await navigator.clipboard.writeText(url);
-    mostraAvviso("Link copiato!");
-  } catch (e) {
-    prompt("Copia questo link:", url);
-  }
-}
-
 // Pulsanti
-el("btn-random").addEventListener("click", () => vaiA(indiceCasuale(indice)));
-el("btn-condividi").addEventListener("click", condividi);
 el("btn-suono").addEventListener("click", suona);
 
 // Frecce della tastiera
